@@ -29,11 +29,18 @@ Full parts list with prices: [BOM.csv](BOM.csv).
 | AHT20 SDA / SCL | GP4 / GP5 (I2C0) |
 | Button | GP12 |
 | Encoder switch / A / B | GP13 / GP14 / GP15 |
-
 ## Design files
 - `TFT_Display_Project.kicad_sch` - schematic
 - `TFT_Display_Project.kicad_pcb` - PCB (F.Cu signals, GND fill on B.Cu)
-- Add screenshots of the schematic, PCB and 3D view here.
+
+### Schematic
+<img width="1295" alt="Schematic" src="https://github.com/user-attachments/assets/e2650237-2c08-4e3d-bd1b-0b48050dd26c" />
+
+### PCB layout
+<img width="912" alt="PCB layout" src="https://github.com/user-attachments/assets/065847c6-b868-4ba0-935e-d2fdf58ed255" />
+
+### 3D view
+<img width="702" alt="3D view" src="https://github.com/user-attachments/assets/39950bfe-0c20-4afe-b9ac-c89003ed02e4" />
 
 ## Firmware
 `firmware/firmware.ino` (Arduino). Install the "Raspberry Pi Pico/RP2040" core by
