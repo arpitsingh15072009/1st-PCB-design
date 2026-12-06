@@ -1,2 +1,12 @@
-Item,Qty,Supplier,Cost/item,Total Cost,link
-Estimated total shipping,1,,,$0.00,
+Part,Ref,Qty,Description,Unit price (USD estimate),Line total (USD),Link
+Raspberry Pi Pico H (with headers),A1,1,"RP2040 board, Pico H",5.00,5.00,https://share.google/81HPfZQJZh73Ge8ws
+"2.0"" ST7789 240x320 SPI IPS TFT",-,1,8-pin SPI colour display module,7.00,7.00,https://share.google/4wr8QQ9b8mr7F3Nbv
+AHT20 breakout,-,1,I2C temperature/humidity sensor,3.50,3.50,https://robu.in/product/smartelex-aht20-temperature-humidity-sensor/
+EC11 rotary encoder with switch + knob,SW2,1,"Alps EC11 style, vertical",1.50,1.50,https://robu.in/product/hongyan-ec11h-7ce15p1zy15f7-rotary-encoder-with-push-button-switch-vertical-plug-in/
+6mm tactile button,SW1,1,Through-hole push button,0.30,0.30,https://robu.in/product/6x6x5-tactile-push-button-switch/
+Female header 1x8 2.54mm,J1,1,Display socket,0.50,0.50,https://robu.in/product/ds1021-1x8sf11-b-connfly-1x8-pin-2-54mm-pin-header-v-t-type/
+Female header 1x4 2.54mm,J2,1,AHT20 socket,0.30,0.30,https://robu.in/product/fh2-54-09-04pzd-xunpu-plugin1x4-pin-2-54mm-female-headers-rohs/
+10uF ceramic capacitor 0805,C1,1,"Decoupling, 3V3",0.20,0.20,https://robu.in/product/10uf-10000nf-25-v-capacitor-0805-smd-package-pack-of-10/
+100nF ceramic capacitor 0805,C2,1,"Decoupling, 3V3",0.10,0.10,https://robu.in/product/tcc0805x7r104k500dt-cctc-smt-ceramic-capacitors-0805-x7r-104k100nf%c2%b110-rated-voltage50v-thickness0-85mmtape/
+Custom PCB (fabrication),-,1,"TFT_Display_Project, cost depends on fab/program",5.00,5.00,https://robu.in/product/online-pcb-manufacturing-service/
+TOTAL,,,,,23.40,
