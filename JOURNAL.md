@@ -10,7 +10,7 @@
 
 | Week | Tier | Hours logged | Entries |
 | --- | --- | --- | --- |
-| Week 4 | Tier 1 | 19h | 2 |
+| Week 4 | Tier 1 | 10.5h | 2 |
 
 ## Contents
 
@@ -51,7 +51,7 @@ Took lectures:)
 
 ### 2026-12-07: heyyy its the sameee journalll as earlierrrr just its the more updated version of that so yeaaahhhh.....
 
-**9.5h**
+**1h**
 
 heyyy its the sameee journalll as earlierrrr just its the more updated version of that so yeaaahhhh.....
 
