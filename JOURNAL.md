@@ -24,57 +24,7 @@
 
 ![1000141008](https://halflife.hackclub-assets.com/sessions/Pyui7eH5XUNTzyt7gtbuoi6ea6NtnWUg/67ba8bef6d2f86ce15e2912598f457bfd616c5f15d94105ea7489805c2bade25.jpg)
 
-Desk Weather Display
-
-Introduction
-
-My project title is ‘Desk Weather Display’. I aim to develop a small device that will show data about a desk environment such as temperature and humidity. I wanted to produce a practical and easy to use interactive device.
-
-The key parts of my project include a Raspberry Pi Pico H, a TFT display, and temperature/humidity sensor alongside input devices.
-
-Design considerations
-
-Below are the reasons behind my component choices:
-
-Raspberry Pi Pico H – This is the central micro-controller which manages the other parts of my project.
-
-2inch ST7789V TFT display – For visual representation of a device’s data.
-
-AHT20 – To detect temperature and humidity.
-
-EC11 rotary encoder – For menu navigation and interaction.
-
-Push button – Further interaction and menu navigation.
-
-Capacitors – These ensure a stable power supply and reduce electrical noise.
-
-Schematic
-
-I developed a schematic diagram in KiCad. Within this I included the Raspberry Pi Pico and connectors for both the display and sensor.
-
-Net labels were introduced to help structure my schematic and therefore improve clarity. Power was also included within the schematic along with capacitors.
-
-PCB
-
-Whilst the schematic was being designed, I then designed a PCB.
-
-I positioned the Raspberry Pi Pico centrally and distributed input and connector components around it. Furthermore, I took into consideration where to position the USB and Pico’s antenna avoidance zone.
-
-During my design review I was advised that my PCB had excessive blank space on its left and right. I utilised this information to refine the PCB shape and reduce the amount of empty space.
-
-Difficulties and Insights
-
-I struggled with converting my schematic into a PCB design. As I continue to learn how to use KiCad I needed to develop knowledge regarding footprints, net labels, positioning and PCB shaping.
-
-I also learnt that although a PCB must house all of a project’s components it is important to thoughtfully design both its size and component positioning so as not to use more materials than is necessary.
-
-The design review also assisted my appreciation of the significance of designing a space efficient PCB. In addition, it emphasised the value of effectively recording a design’s progression.
-
-Present Development and Future Work
-
-I have now created both a schematic and PCB design using KiCad. Going forward I will perform further design validation processes, then develop the Raspberry Pi Pico H firmware. Following this I intend to manufacture and test my device.
-
-I hope that I can further enhance my project through testing and gathering feedback. . 
+Well it was a hectic learned about various concepts of electrical things and kiCad then started building the schematics well it's my 1st schematics and pcb design so I took help, then also had many warnings and error but at the end of the day I managed to correct it and enjoyed it a lot although it was crazy level hard . 
 
 ![1000141000](https://halflife.hackclub-assets.com/sessions/Pyui7eH5XUNTzyt7gtbuoi6ea6NtnWUg/80fd678ccf71e778ae506c9195dd47afa53a56e57f89e754048300923092e774.jpg)
 
