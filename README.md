@@ -37,10 +37,13 @@ Full parts list with prices: [BOM.csv](BOM.csv).
 <img width="1295" alt="Schematic" src="https://github.com/user-attachments/assets/e2650237-2c08-4e3d-bd1b-0b48050dd26c" />
 
 ### PCB layout
-<img width="912" alt="PCB layout" src="https://github.com/user-attachments/assets/065847c6-b868-4ba0-935e-d2fdf58ed255" />
+<img width="707" height="647" alt="image" src="https://github.com/user-attachments/assets/4c60c200-dbd9-4426-ab9e-2641cbc021b6" />
+
+
 
 ### 3D view
-<img width="702" alt="3D view" src="https://github.com/user-attachments/assets/39950bfe-0c20-4afe-b9ac-c89003ed02e4" />
+<img width="925" height="723" alt="image" src="https://github.com/user-attachments/assets/da388170-6c48-4933-adb9-9d07316d7078" />
+
 
 ## Firmware
 `firmware/firmware.ino` (Arduino). Install the "Raspberry Pi Pico/RP2040" core by
