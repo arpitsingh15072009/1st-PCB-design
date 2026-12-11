@@ -1,37 +1,127 @@
-# Desk Weather Display
 
-A small desk gadget built around a Raspberry Pi Pico. A 2.0" colour TFT shows live
-temperature and humidity from an AHT20 sensor. A rotary encoder flips between pages,
-and a button switches between degrees C and F. Designed for Hack Club Half-Life
-(Displays theme).
+# Desk Companion
 
-## Features
-- Page 1: current temperature and humidity
-- Page 2: temperature graph for the last 2 minutes
-- Page 3: minimum and maximum since last reset
-- Encoder turn = change page, encoder press = reset min/max, button = C / F
+A MicroPython desktop companion, centered around the **Raspberry Pi Pico H**, an **ST7789V TFT display**, and an **AHT20 temperature and humidity sensor**.
 
-## Hardware
-| Part | Notes |
-|---|---|
-| Raspberry Pi Pico | main board, soldered into the PCB |
-| 2.0" ST7789 240x320 SPI TFT | plugs into the 8-pin socket J1 |
-| AHT20 breakout | plugs into the 4-pin socket J2 |
-| EC11 rotary encoder, tactile button | user input |
+This is a simple desk display with a clock, a calendar, indoor environment measurements, and a pixel portrait.
 
-Full parts list with prices: [BOM.csv](BOM.csv).
+> **Development status:** Firmware sources are written, but hardware has not yet been assembled for testing. Page orientation, sensor values, RAM usage, and button/encoder operation to be confirmed on hardware.
 
-## Pinout
-| Signal | Pico pin |
-|---|---|
-| TFT SCK / MOSI | GP18 / GP19 (SPI0) |
-| TFT CS / DC / RST / BL | GP17 / GP20 / GP21 / GP22 |
-| AHT20 SDA / SCL | GP4 / GP5 (I2C0) |
-| Button | GP12 |
-| Encoder switch / A / B | GP13 / GP14 / GP15 |
-## Design files
-- `TFT_Display_Project.kicad_sch` - schematic
-- `TFT_Display_Project.kicad_pcb` - PCB (F.Cu signals, GND fill on B.Cu)
+### Features
+
+The interface contains five pages:
+
+1. **Home** - Digital clock, date, pixel portrait, temperature and humidity.
+2. **Indoor** - Temperature and humidity values from the AHT20 sensor.
+3. **Calendar** - A monthly calendar with the current day highlighted.
+4. **Weather** - A note that live outdoor weather data is not available.
+5. **About** - Lists the main hardware used and project details.
+
+### Hardware
+
+- Raspberry Pi Pico H (RP2040)
+- ST7789V 240 × 320 SPI TFT display
+- AHT20 temperature and humidity sensor
+- Rotary encoder with push switch
+- Additional push button
+- Personal RGB565 pixel portrait
+
+### Pin connections
+
+### TFT display
+
+| Display signal | Pico GPIO |
+|---|---:|
+| SCK | GP18 |
+| MOSI | GP19 |
+| CS | GP17 |
+| DC | GP20 |
+| RST | GP21 |
+| Backlight | GP22 |
+
+### AHT20 sensor
+
+| Sensor signal | Pico GPIO |
+|---|---:|
+| SDA | GP4 |
+| SCL | GP5 |
+
+### Rotary encoder and button
+
+| Component signal | Pico GPIO |
+|---|---:|
+| Encoder A | GP13 |
+| Encoder B | GP14 |
+| Encoder switch | GP12 |
+| Additional push button | GP11 |
+
+Wiring is via the power and ground pins for each component. Check your display and sensor module breakout boards to determine their power requirements before applying power.
+
+### Controls
+
+- Rotate the encoder to move between pages.
+- Press the encoder push button to go to the next page.
+- Press the additional push button to go to the next page.
+
+### Firmware
+
+The project uses **MicroPython**, not Arduino C++.
+
+Required files on the Raspberry Pi Pico:
+
+```text
+main.py
+st7789.py
+my_pixel_portrait.rgb565
+```
+
+- `main.py` - Main program, display interface, clock, calendar, sensor, and button/encoder handling.
+- `st7789.py` - SPI TFT display driver.
+- `my_pixel_portrait.rgb565` - RGB565 pixel portrait, used on the Home page.
+
+The pixel portrait is expected to be **96 × 128 pixels** in size with a file size of **24,576 bytes**.
+
+### Getting started
+
+1. Flash the Raspberry Pi Pico H with MicroPython by choosing the matching RP2040 firmware from the [MicroPython download page](https://micropython.org/download/RPI_PICO/).
+2. In Thonny choose the Raspberry Pi Pico as the interpreter.
+3. Connect the Pico to your computer.
+4. Copy `main.py`, `st7789.py` and `my_pixel_portrait.rgb565` to the RPi Pico.
+5. Make sure the application is saved on the Pico as `main.py`.
+6. Restart the board to run the application.
+
+### Clock configuration
+
+The clock uses the Pico's internal RTC.
+
+The initial date and time is set in the following lines near the start of `main.py`:
+
+```python
+START_YEAR = 2026
+START_MONTH = 12
+START_DAY = 12
+START_HOUR = 0
+START_MINUTE = 0
+START_SECOND = 0
+```
+
+Modify them to the desired initial date and time.
+
+**Note:** The firmware in place will initialise the RTC from these constants on each start up. Note that the Pico H doesn't have a battery-backed real-time clock in this project, so you'll have to re-set the time after a restart or power-loss.
+
+### Weather limitation
+
+The Raspberry Pi Pico H does not have built-in wi-fi capabilities.
+
+The Weather page is therefore for information only and will not provide a live update of the outdoor weather forecast. Indoor temperature and humidity data is available from the AHT20 sensor on the Indoor page.
+
+### Technical notes
+
+- The AHT20 is accessed via I²C at address 0x38.
+- The sensor is polled every three seconds, roughly.
+- The display is SPI-based, with an RGB565 framebuffer.
+- The current firmware uses a framebuffer the size of the full display. The available memory on the RP2040 should be confirmed on the hardware.
+
 
 ### Schematic
 <img width="1295" alt="Schematic" src="https://github.com/user-attachments/assets/e2650237-2c08-4e3d-bd1b-0b48050dd26c" />
@@ -39,22 +129,20 @@ Full parts list with prices: [BOM.csv](BOM.csv).
 ### PCB layout
 <img width="707" height="647" alt="image" src="https://github.com/user-attachments/assets/4c60c200-dbd9-4426-ab9e-2641cbc021b6" />
 
-
-
 ### 3D view
 <img width="925" height="723" alt="image" src="https://github.com/user-attachments/assets/da388170-6c48-4933-adb9-9d07316d7078" />
 
 
-## Firmware
-`firmware/firmware.ino` (Arduino). Install the "Raspberry Pi Pico/RP2040" core by
-Earle Philhower, plus the libraries Adafruit GFX, Adafruit ST7735 and ST7789, and
-Adafruit AHTX0. Select the board "Raspberry Pi Pico" and upload.
+### Project status
 
-## Notes
-- The display socket J1 pin order must match your exact TFT module. Check the module's
-  listing before ordering and edit the J1 net labels if it differs.
-- If your TFT has no backlight transistor, add the P-MOSFET circuit and set
-  `BL_INVERTED 1` in the firmware.
 
-## Build status
-Design stage. Parts are ordered after the design is approved.
+| Area | Status |
+|---|---|
+| MicroPython application source | Prepared |
+| ST7789 display driver | Prepared |
+| AHT20 sensor code | Prepared |
+| Pixel portrait asset | Prepared |
+| KiCad project files | Included separately |
+| Physical hardware testing | Pending |
+
+This is a Work in Progress. Check hardware compatibility and runtime status on real hardware before declaring this project complete.
